@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Arrays and Loops</title>
+</head>
+
+<body>
+
+    <script>
+        const myArray = [10,'hello',true];
+        myArray[0] //retrieves first value
+        myArray[1] = 99 //changes second value
+
+        //arrays are just a special type of object so to find out if something is an array (we cannot use typeof as that will just show object) we use this
+        console.log(Array.isArray(myArray));
+
+        //properties and methods of arrays
+        myArray.length();
+        myArray.push('a'); //will add the letter 'a' to the end of my array
+        myArray.slice(0, 2) //removes values (here, it will remove 2 values starting at index 0)
+
+        //WHILE LOOP
+        let i = 0;
+
+        while (i<=5) {
+            console.log(i);
+            i++
+        }
+
+        //FOR LOOP
+        for (i = 0; i<=5; i++) {
+            console.log(i);
+        }
+        
+    </script>
+    
+</body>
+
+</html>

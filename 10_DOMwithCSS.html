@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>DOM Project</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+        }
+
+        .to-subscribe {
+            border: none;
+            background-color: black;
+            color: white;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-right: 15px;
+            padding-left: 15px;
+            border-radius: 100px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 35px; /*works like <br>, adds space under button*/
+        }
+
+        .is-subscribed {
+            background-color: rgb(240,240,240);
+            color: black;
+        }
+
+        .cost-value {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .calculate-cost-button {
+            border: none;
+            background-color: green;
+            color: white;
+            padding: 12px 15px; /*first value = vertical padding, second = horizontal padding*/
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>YouTube Subscribe Button</p>
+    <button class = "to-subscribe" onclick = "subscribe()">Subscribe</button>
+
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping</p>
+    <p>Orders over $40 = FREE shipping</p>
+    <input class = "cost-value" placeholder = "Cost of order" onkeydown = "checkEnter()">
+    <button class = "calculate-cost-button" onclick = "calculate()">Calculate</button>
+    <p class = "show-total-charge"></p>
+    <br><br>
+
+    <p>Rock Paper Scissors</p>
+    <a href = "javascript\notes\projects\9rps.html">Click Here</a>
+
+    <script>
+        function subscribe() {
+            const subscribeButton = document.querySelector('.to-subscribe');
+
+            if (subscribeButton.innerText === 'Subscribe') {
+                subscribeButton.innerText = 'Subscribed';
+                subscribeButton.classList.add('is-subscribed'); //adds new class to subscribe button once it's clicked to change its appearance
+            }
+            else {
+                subscribeButton.innerText = 'Subscribe';
+                subscribeButton.classList.remove('is-subscribed'); //removes the class we added, leaving default class and thus appearance
+            }
+        }
+
+        function calculate() {
+            let costValue = document.querySelector(".cost-value").value;
+            let totalCharge;
+
+            costValue = Number(costValue);
+
+            if (costValue < 40) {
+                totalCharge = costValue + 10;
+            }
+            else {
+                totalCharge = costValue;
+            }
+
+            document.querySelector(".show-total-charge").innerHTML = `$${totalCharge}`;
+        }
+
+        function checkEnter() {
+            const key = event.key;
+
+            if (key === 'Enter') {
+                calculate();
+            }
+        }
+    
+    </script>
+</body>
+
+</html>

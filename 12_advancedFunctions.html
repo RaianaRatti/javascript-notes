@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+    
+    <title>Advanced Functions</title>
+
+</head>
+
+
+<body>
+    <script>
+
+//RANDOM-ASS STUFF (FUNCTIONS STORED IN VARIABLES, ETC.)
+
+        //functions inside variables (calling functions by calling a variable)
+        const function1 = function greeting() {
+            console.log('hello');
+        }
+
+        console.log(function1);
+
+        //calling function1 (which is in function2) by calling function2
+        function run(parameter) {
+            parameter();
+        }
+
+        run(function() {
+            console.log('hello');
+        })
+
+//ASYNCHRONOUS CODE
+
+    //SetTimeout Function
+
+        //Asynchronous code - After 0.3 seconds (300 milliseconds) 'hello' will print in terminal
+        setTimeout(function() {
+            console.log('hello');
+        }, 300);
+
+    //SetInterval function
+
+        //Asynchronous code - also takes same parameters as setTimeout but it runs the function every interval
+        setInterval(function() {
+            console.log('how are you');
+        }, 3000)
+
+        //how to stop setInterval - setInterval returns an ID which we can use to stop the interval
+        let intervalID;
+
+    //Stopping SetInterval function (clearInterval function)
+
+        intervalID = setInterval(function() {
+            console.log('JS sucks');
+        }, 1000)
+
+        clearInterval(intervalID);
+
+        //every time interval runs, a new ID is generated so we store the latest ID in intervalID variable
+
+//ARRAYS
+
+    //Another way to loop through an array
+
+        //Explanation: (1) the .forEach() function contains another generic function inside (2) The forEach function loops through every element in our array and stores it in the temporary variable called value (3) we bring that value into our generic function and then print it out
+
+        const array = ['make dinner', 'wash dishes', 'watch YouTube'];
+
+        array.forEach(
+            function (value) {
+                console.log(value);
+            }
+        )
+
+        //We can also pull out other elements of the array from the forEach function
+
+        array.forEach(
+            function (value, index) {
+                console.log(value);
+                console.log(index);
+            }
+        )
+
+    //How to skip a value in an array (using return statement)
+
+        //Note: here 'return' works exactly like 'continue' would in a loop (it moves forward without going to console.log line)
+        
+        array.forEach(
+            function (value) {
+                if (value === 'wash dishes') {
+                    return;
+                }
+                console.log(value);
+            }
+        )
+
+        
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+    
+    <title>Advanced Functions (Part 2)</title>
+
+</head>
+
+
+<body>
+
+    <button class = "click-button" >Click</button>
+
+    <script>
+
+//ARROW FUNCTIONS
+
+    //syntax
+
+        const arrowFunction = (parameter) => {
+            console.log(parameter);
+        }
+
+        arrowFunction('hello');
+
+    //benefits - arrowFunctions have special shortcuts
+
+        //Explanation: (1) We can remove () if there's only 1 parameter -> const arrowF = parameter (2) if there's only 1 line of code, we can put it all in one line and remove {} -> constF = parameter => {parameter + 1} -> constF = parameter => parameter + 1
+
+        const arrowF = parameter => parameter + 1
+        console.log(arrowF);
+
+    //It's preferred to use arrow functions when passing functions into functions (instead of writing function() to create a generic function, we can just write () to define the inside function)
+
+    const run = (parameter) => {
+        parameter();
+    }
+        
+    run(() => {
+        console.log('hello');
+    })
+
+//NEW SYNTAX FOR BUTTONS
+
+    const button = document.querySelector('.click-button');
+    let timesButtonHasBeenClicked = 0
+
+    //this commands the computer to listen / keep an eye out for when we click .click-button and it'll run the second parameter (our whatHappensWhenYouClick function) when it has been clicked
+
+    //since we have a function inside a function, I used arrow function notation (also: making a function with a name and then calling that doesn't work for some reason)
+
+    button.addEventListener('click', () => {
+        console.log('Button has been clicked');
+    })
+
+    //you can remove event listeners via this
+
+    const eventListenerToBeRemoved = () => {
+        console.log('Button has been clicked (part2)')
+    }
+
+    button.addEventListener('click', eventListenerToBeRemoved);
+    button.removeEventListener('click', eventListenerToBeRemoved);
+
+//ADVANCED ARRAY FUNCTIONS
+
+    const array = [1,-3,5];
+
+    //Using filter function (let's say we want to remove all negative numbers from the array)
+
+    const modifiedArray = array.filter((value, index) => {
+        if(value >= 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
+
+        //shortcut - explanation: will return the value if it is >= 0
+
+        return value >= 0
+    })
+
+    console.log(modifiedArray);
+
+        //Explanation: filter takes our array and makes a new array, only putting the values in it which we we return a true value for
+
+    //Using .map() function
+
+    const secondArray = [1,2,3]
+
+        //Explanation: map creates a second array and loops through every index in our original array (the one it is being given using the .) and does something to it (we give map an arrow function as a parameter which itself has the parameters value and index taken as we are looping through the original array)
+
+    modifiedSecondArray = secondArray.map((value, index) => {
+        return (value * 2);
+    })
+
+    console.log(modifiedSecondArray);
+
+    //.forEach is a cleaner way of looping through an array
+
+    thirdArray = [1,2,3,4]
+
+    thirdArray.forEach((value) => {
+        console.log(value);
+    }
+    )
+    </script>
+
+</body>
+
+</html>

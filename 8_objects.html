@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Objects</title>
+</head>
+
+<body>
+    
+    <script>
+
+        //JavaScript Object Syntax
+        let object = {
+
+            name: 'pillow',
+            color: 'poop brown',
+            'delivery name': 'brown pillow',
+
+            //making an object inside object
+            rating: {
+                stars: 5,
+                awards: 2
+            },
+
+            //making a function inside object
+            price: function calculatePrice() {
+                console.log((30 - (0.1*30)));
+            }
+
+        };
+
+        console.log(object)
+        console.log(object.name); //this is how you access only one property in object
+        console.log(object['delivery name']); //this is also how you access one property (usually those with '-' which Java thinks of as a minus sign if it's in dot notation)
+
+        object.size = 'XL'; //this will add a new property to the object
+
+        delete object.size; //this will delete a property of the object
+
+        console.log(object.rating.stars); //accessing a property of the object inside object
+
+        object.price(); //accessing function inside object by the name of the property, not the function
+
+        //JSON syntax --> universal throughout most languages
+        let object2 = {
+            "name": "pillow",
+            "color": "poop brown",
+            "rating": {
+                "stars": 5,
+                "awards": 2
+            }
+        };
+
+        JSON.stringify(object); //converts our first (JavaScript Object syntax) object to JSON syntax as a string
+        JSON.parse(JSON.stringify(object)); //inputs our JSON string into parse() and converts JSON back to JavaScript Object syntax
+
+        //LOCAL STORAGE
+        localStorage.setItem('toy',JSON.stringify(object2));
+        console.log(localStorage.getItem('toy'));
+        localStorage.removeItem('toy');
+        console.log(localStorage.getItem('toy'));
+
+        console.log(typeof console);
+
+    </script>
+    
+</body>
+
+</html>
